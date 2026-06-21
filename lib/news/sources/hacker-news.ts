@@ -34,7 +34,22 @@ const AI_TERMS = [
   "openai",
   "anthropic",
   "hugging face",
-  "vector database"
+  "vector database",
+  "speech",
+  "voice",
+  "audio",
+  "tts",
+  "asr",
+  "speech recognition",
+  "speech-to-text",
+  "text-to-speech",
+  "transcription",
+  "diarization",
+  "voice clone",
+  "voice cloning",
+  "voice agent",
+  "realtime audio",
+  "real-time audio"
 ];
 
 export const hackerNewsSource: NewsSource = {

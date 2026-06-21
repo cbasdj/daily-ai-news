@@ -13,6 +13,11 @@ const ARXIV_QUERY = [
   "cat:cs.LG",
   "cat:stat.ML"
 ].join(" OR ");
+const ARXIV_SPEECH_QUERY = [
+  "cat:eess.AS",
+  "cat:cs.SD",
+  "cat:cs.MM"
+].join(" OR ");
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -24,8 +29,19 @@ export const arxivSource: NewsSource = {
   name: "arxiv",
   async fetch() {
     const maxResults = Number(process.env.ARXIV_MAX_RESULTS ?? 4);
+    const speechMaxResults = Number(process.env.ARXIV_SPEECH_MAX_RESULTS ?? 4);
+    const [general, speech] = await Promise.all([
+      fetchArxivQuery(ARXIV_QUERY, maxResults),
+      fetchArxivQuery(ARXIV_SPEECH_QUERY, speechMaxResults)
+    ]);
+
+    return [...general, ...speech];
+  }
+};
+
+async function fetchArxivQuery(query: string, maxResults: number) {
     const url = new URL("https://export.arxiv.org/api/query");
-    url.searchParams.set("search_query", ARXIV_QUERY);
+    url.searchParams.set("search_query", query);
     url.searchParams.set("start", "0");
     url.searchParams.set("max_results", String(maxResults));
     url.searchParams.set("sortBy", "submittedDate");
@@ -47,7 +63,6 @@ export const arxivSource: NewsSource = {
 
     return toArray(data?.feed?.entry).map(parseArxivEntry);
   }
-};
 
 function parseArxivEntry(entry: Record<string, unknown>): RawNewsItem {
   const tags = toArray(entry.category as Record<string, unknown> | Record<string, unknown>[])
@@ -66,7 +81,7 @@ function parseArxivEntry(entry: Record<string, unknown>): RawNewsItem {
     content: truncateText(parseXmlText(entry.summary), 1800),
     categoryHint: "paper",
     tags,
-    sourceScore: 4
+    sourceScore: isSpeechPaper(tags) ? 5 : 4
   };
 }
 
@@ -76,4 +91,8 @@ function parseAuthors(value: unknown) {
     .filter(Boolean);
 
   return names.length > 0 ? names.join(", ") : null;
+}
+
+function isSpeechPaper(tags: string[]) {
+  return tags.some((tag) => ["eess.AS", "cs.SD", "cs.MM"].includes(tag));
 }

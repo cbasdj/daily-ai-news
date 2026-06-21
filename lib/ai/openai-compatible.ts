@@ -168,7 +168,7 @@ async function summarizeWithModel(items: PreparedNewsItem[], config: ModelConfig
       {
         role: "system",
         content:
-          "你是资深 AI、计算机和互联网行业编辑。请用简洁中文为每日早报筛选、分类和摘要，优先突出产品/模型发布、下架/停止、开源项目、重大融资/政策/公司动态、开发者工具和 workflow 变化。只返回合法 JSON，不要输出 Markdown。"
+          "你是资深 AI、计算机和互联网行业编辑。请用简洁中文为每日早报筛选、分类和摘要，优先突出产品/模型发布、语音/音频 AI、ASR/TTS/Voice Agent、下架/停止、开源项目、重大融资/政策/公司动态、开发者工具和 workflow 变化。只返回合法 JSON，不要输出 Markdown。"
       },
       {
         role: "user",

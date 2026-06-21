@@ -24,7 +24,18 @@ type GitHubRepository = {
   };
 };
 
-const DEFAULT_TOPICS = ["llm", "ai-agent", "rag", "mcp", "generative-ai"];
+const DEFAULT_TOPICS = [
+  "llm",
+  "ai-agent",
+  "rag",
+  "mcp",
+  "generative-ai",
+  "automatic-speech-recognition",
+  "text-to-speech",
+  "speech-to-text",
+  "voice-agent",
+  "speech-recognition"
+];
 const AI_RELEVANCE_TERMS = [
   "ai",
   "agent",
@@ -39,7 +50,21 @@ const AI_RELEVANCE_TERMS = [
   "inference",
   "prompt",
   "copilot",
-  "assistant"
+  "assistant",
+  "speech",
+  "voice",
+  "audio",
+  "tts",
+  "asr",
+  "speech recognition",
+  "speech-to-text",
+  "text-to-speech",
+  "transcription",
+  "diarization",
+  "voice clone",
+  "voice cloning",
+  "voice agent",
+  "wake word"
 ];
 
 export const githubSource: NewsSource = {
@@ -157,7 +182,7 @@ function getTopics() {
     .split(",")
     .map((topic) => topic.trim())
     .filter(Boolean)
-    .slice(0, 6);
+    .slice(0, 10);
 }
 
 function getIsoDateDaysAgo(days: number) {

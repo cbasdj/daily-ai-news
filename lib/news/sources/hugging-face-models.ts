@@ -16,15 +16,22 @@ type HuggingFaceModel = {
 export const huggingFaceModelsSource: NewsSource = {
   name: "hugging-face-models",
   async fetch() {
-    const [recent, liked] = await Promise.allSettled([
+    const audioLimit = Number(process.env.HF_AUDIO_MODEL_LIMIT ?? 12);
+    const modelRequests = [
       fetchModels("createdAt", "text-generation", 12),
-      fetchModels("likes", undefined, 8)
-    ]);
-
-    const models = [
-      ...(recent.status === "fulfilled" ? recent.value : []),
-      ...(liked.status === "fulfilled" ? liked.value : [])
+      fetchModels("likes", undefined, 8),
+      fetchModels("createdAt", "automatic-speech-recognition", audioLimit),
+      fetchModels("createdAt", "text-to-speech", audioLimit),
+      fetchModels("createdAt", "audio-to-audio", Math.ceil(audioLimit / 2)),
+      fetchModels("createdAt", "audio-classification", Math.ceil(audioLimit / 2)),
+      fetchModels("likes", "automatic-speech-recognition", 6),
+      fetchModels("likes", "text-to-speech", 6)
     ];
+    const results = await Promise.allSettled(modelRequests);
+
+    const models = results.flatMap((result) =>
+      result.status === "fulfilled" ? result.value : []
+    );
     const seen = new Set<string>();
 
     return models
@@ -83,6 +90,8 @@ function mapModel(model: HuggingFaceModel): RawNewsItem {
     .filter(Boolean)
     .join(" · ");
 
+  const isAudio = isAudioPipeline(model.pipeline_tag, model.tags);
+
   return {
     title: `Hugging Face 模型：${modelId}`,
     url: `https://huggingface.co/${modelId}`,
@@ -92,11 +101,36 @@ function mapModel(model: HuggingFaceModel): RawNewsItem {
     summary: truncateText(summary, 800),
     content: truncateText(summary, 1400),
     categoryHint: "product_model",
-    tags: ["hugging-face", "model", ...(model.tags ?? [])],
-    sourceScore: Math.min(10, 5 + Math.floor(Math.log10(likes + 1) * 2))
+    tags: [
+      "hugging-face",
+      "model",
+      ...(isAudio ? ["speech", "audio"] : []),
+      ...(model.tags ?? [])
+    ],
+    sourceScore: Math.min(
+      10,
+      5 + (isAudio ? 2 : 0) + Math.floor(Math.log10(likes + 1) * 2)
+    )
   };
 }
 
 function getModelId(model: HuggingFaceModel) {
   return model.modelId ?? model.id ?? "";
+}
+
+function isAudioPipeline(pipeline?: string, tags: string[] = []) {
+  const haystack = `${pipeline ?? ""} ${tags.join(" ")}`.toLowerCase();
+  return [
+    "speech",
+    "audio",
+    "voice",
+    "text-to-speech",
+    "automatic-speech-recognition",
+    "speech-to-text",
+    "audio-to-audio",
+    "audio-classification",
+    "diarization",
+    "tts",
+    "asr"
+  ].some((term) => haystack.includes(term));
 }

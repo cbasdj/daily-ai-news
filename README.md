@@ -20,21 +20,22 @@
 
 - 模型/产品官方：OpenAI News、Google AI Blog、Hugging Face Blog、NVIDIA Technical Blog
 - AI 新闻媒体：The Decoder、TechCrunch AI、The Verge AI、VentureBeat AI、MIT Technology Review AI
+- 语音/音频 AI：Hugging Face ASR/TTS/audio 模型、GitHub 语音开源项目、arXiv 音频语音论文，覆盖语音识别、语音合成、声音克隆、语音智能体、实时转写和说话人分离等方向
 - 互联网/开发者动态：Product Hunt、Ars Technica Technology Lab
 - 技术社区：Hacker News 热门 AI 相关内容、GitHub 新开源项目
 - 新模型：Hugging Face 新模型和高关注模型
-- 论文补充：arXiv `cs.AI`、`cs.CL`、`cs.LG`、`stat.ML`，默认只抓 4 条
+- 论文补充：arXiv `cs.AI`、`cs.CL`、`cs.LG`、`stat.ML`，以及语音相关 `eess.AS`、`cs.SD`、`cs.MM`
 
-`AI_NEWS_TRACKED_KEYWORDS` 会提高特定产品、模型、公司、开源项目或事件类型的排序权重。默认更偏模型发布、开源、agent 和 workflow：
+`AI_NEWS_TRACKED_KEYWORDS` 会提高特定产品、模型、公司、开源项目或事件类型的排序权重。默认更偏模型发布、开源、agent、workflow 和语音/音频 AI：
 
 ```bash
-AI_NEWS_TRACKED_KEYWORDS=agent,workflow,github,open source,open-source,model release,new model,开源,工作流,模型发布,下架,停止
+AI_NEWS_TRACKED_KEYWORDS=agent,workflow,github,open source,open-source,model release,new model,speech,voice,audio,tts,asr,speech-to-text,text-to-speech,voice agent,voice cloning,开源,工作流,模型发布,语音,音频,语音识别,语音合成,语音大模型,语音智能体,声音克隆,转写,同传,下架,停止
 ```
 
 如果你还关心 Kimi、DeepSeek、Qwen、Manus、Cursor、某个具体模型或项目，可以追加：
 
 ```bash
-AI_NEWS_TRACKED_KEYWORDS=agent,workflow,github,open source,open-source,model release,new model,开源,工作流,模型发布,下架,停止,kimi,deepseek,qwen,manus,cursor
+AI_NEWS_TRACKED_KEYWORDS=agent,workflow,github,open source,open-source,model release,new model,speech,voice,audio,tts,asr,speech-to-text,text-to-speech,voice agent,voice cloning,开源,工作流,模型发布,语音,音频,语音识别,语音合成,语音大模型,语音智能体,声音克隆,转写,同传,下架,停止,kimi,deepseek,qwen,manus,cursor
 ```
 
 微信公众号本身通常没有稳定开放 RSS。推荐两种做法：
@@ -153,16 +154,18 @@ DIGEST_TIME_ZONE=Asia/Shanghai
 AI_NEWS_MAX_ITEMS_PER_RUN=36
 HN_STORY_SCAN_LIMIT=60
 ARXIV_MAX_RESULTS=4
+ARXIV_SPEECH_MAX_RESULTS=4
 ENABLE_MANUAL_REGENERATE=false
-AI_NEWS_TRACKED_KEYWORDS=agent,workflow,open source,open-source,model release,new model,开源,工作流,模型发布,下架,停止
+AI_NEWS_TRACKED_KEYWORDS=agent,workflow,open source,open-source,model release,new model,speech,voice,audio,tts,asr,speech-to-text,text-to-speech,voice agent,voice cloning,开源,工作流,模型发布,语音,音频,语音识别,语音合成,语音大模型,语音智能体,声音克隆,转写,同传,下架,停止
 AI_NEWS_EXCLUDE_KEYWORDS=pumpfun,pump.fun,meme coin,memecoin,solana trading,crypto trading,sniper bot,auto-sell,airdrop,casino,博彩,擦边,币圈,土狗,撸空投
 EXTRA_RSS_FEEDS_JSON=
-GITHUB_REPO_TOPICS=llm,ai-agent,rag,mcp,generative-ai
+GITHUB_REPO_TOPICS=llm,ai-agent,rag,mcp,generative-ai,automatic-speech-recognition,text-to-speech,speech-to-text,voice-agent,speech-recognition
 GITHUB_REPO_LOOKBACK_DAYS=14
 GITHUB_REPO_LIMIT=8
 GITHUB_REPO_MIN_STARS=80
 GITHUB_TOKEN=
 HF_MODEL_LIMIT=12
+HF_AUDIO_MODEL_LIMIT=12
 REPORT_STATIC_HTML_ENABLED=
 REPORT_STATIC_HTML_PATH=
 REPORT_PUBLIC_URL=
