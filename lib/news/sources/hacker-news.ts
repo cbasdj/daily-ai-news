@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from "@/lib/news/fetch-timeout";
 import type { NewsCategory, NewsSource, RawNewsItem } from "@/lib/news/types";
 import { safeIsoDate, truncateText } from "@/lib/news/text";
 
@@ -78,7 +79,7 @@ export const hackerNewsSource: NewsSource = {
 };
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, {
+  const response = await fetchWithTimeout(url, {
     headers: {
       "user-agent": "Daily AI News MVP/0.1"
     },

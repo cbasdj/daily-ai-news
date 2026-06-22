@@ -1,4 +1,5 @@
 import { shouldExcludeItem } from "@/lib/news/interests";
+import { fetchWithTimeout } from "@/lib/news/fetch-timeout";
 import type { NewsSource, RawNewsItem } from "@/lib/news/types";
 import { safeIsoDate, truncateText } from "@/lib/news/text";
 
@@ -120,7 +121,7 @@ async function searchRepositories(topic: string, createdAfter: string) {
     headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
 
-  const response = await fetch(url, {
+  const response = await fetchWithTimeout(url, {
     headers,
     cache: "no-store"
   });

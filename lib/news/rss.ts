@@ -1,5 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 import type { NewsCategory, RawNewsItem } from "@/lib/news/types";
+import { fetchWithTimeout } from "@/lib/news/fetch-timeout";
 import { firstMeaningfulText, safeIsoDate, stripHtml, truncateText } from "./text";
 
 export type RssFeedConfig = {
@@ -19,7 +20,7 @@ const parser = new XMLParser({
 });
 
 export async function fetchRssFeed(config: RssFeedConfig): Promise<RawNewsItem[]> {
-  const response = await fetch(config.url, {
+  const response = await fetchWithTimeout(config.url, {
     headers: {
       "user-agent": "Daily AI News MVP/0.1"
     },

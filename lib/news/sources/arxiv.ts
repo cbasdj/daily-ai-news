@@ -1,4 +1,5 @@
 import { XMLParser } from "fast-xml-parser";
+import { fetchWithTimeout } from "@/lib/news/fetch-timeout";
 import type { NewsSource, RawNewsItem } from "@/lib/news/types";
 import {
   parseAtomLink,
@@ -47,7 +48,7 @@ async function fetchArxivQuery(query: string, maxResults: number) {
     url.searchParams.set("sortBy", "submittedDate");
     url.searchParams.set("sortOrder", "descending");
 
-    const response = await fetch(url, {
+    const response = await fetchWithTimeout(url, {
       headers: {
         "user-agent": "Daily AI News MVP/0.1"
       },

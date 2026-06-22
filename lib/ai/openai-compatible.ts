@@ -76,24 +76,29 @@ async function summarizeWithModelInBatches(
     1,
     Number(process.env.AI_SUMMARY_BATCH_SIZE ?? 6)
   );
-  const summaries: ModelSummary[] = [];
+  const batches: PreparedNewsItem[][] = [];
 
   for (let index = 0; index < items.length; index += batchSize) {
-    const batch = items.slice(index, index + batchSize);
-
-    try {
-      summaries.push(...(await summarizeWithModel(batch, config)));
-    } catch (error) {
-      if (summaries.length === 0) {
-        throw error;
-      }
-
-      console.error(
-        `${config.name} AI summary batch failed at ${index}-${index + batch.length}.`,
-        error
-      );
-    }
+    batches.push(items.slice(index, index + batchSize));
   }
+
+  const batchResults = await Promise.allSettled(
+    batches.map((batch) => summarizeWithModel(batch, config))
+  );
+  const summaries = batchResults.flatMap((result, index) => {
+    if (result.status === "fulfilled") {
+      return result.value;
+    }
+
+    const batch = batches[index];
+    console.error(
+      `${config.name} AI summary batch failed at ${index * batchSize}-${
+        index * batchSize + batch.length
+      }.`,
+      result.reason
+    );
+    return [];
+  });
 
   if (summaries.length === 0) {
     throw new Error(`${config.name} AI summary returned no usable summaries.`);

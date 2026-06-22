@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from "@/lib/news/fetch-timeout";
 import type { NewsSource, RawNewsItem } from "@/lib/news/types";
 import { safeIsoDate, truncateText } from "@/lib/news/text";
 
@@ -63,7 +64,7 @@ async function fetchModels(
     url.searchParams.set("filter", filter);
   }
 
-  const response = await fetch(url, {
+  const response = await fetchWithTimeout(url, {
     headers: {
       "user-agent": "Daily AI News MVP/0.1"
     },
