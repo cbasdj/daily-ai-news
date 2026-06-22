@@ -40,7 +40,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline" className="gap-2 bg-white px-3 py-1.5">
                 <RefreshCw className="size-3.5" />
-                {data ? formatDateTime(data.digest.generated_at) : "尚未生成"}
+                {data ? `生成于 ${formatDateTime(data.digest.generated_at)}` : "尚未生成"}
               </Badge>
               {data ? <SendDingTalkButton /> : null}
               {canRegenerate ? <RegenerateButton /> : null}

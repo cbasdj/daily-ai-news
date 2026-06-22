@@ -16,6 +16,7 @@ export function formatDateTime(value?: string | null) {
   }
 
   return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: getDisplayTimeZone(),
     dateStyle: "medium",
     timeStyle: "short"
   }).format(date);
@@ -32,6 +33,11 @@ export function formatDigestDate(value?: string | null) {
   }
 
   return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: getDisplayTimeZone(),
     dateStyle: "full"
   }).format(date);
+}
+
+function getDisplayTimeZone() {
+  return process.env.DIGEST_TIME_ZONE ?? "Asia/Shanghai";
 }
